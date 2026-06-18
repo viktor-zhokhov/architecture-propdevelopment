@@ -21,7 +21,7 @@ kind: ClusterRole
 metadata:
   name: cluster-operator
 rules:
-  - apiGroups: ["", "apps", "extensions"]
+  - apiGroups: ["", "apps"]
     resources:
       - pods
       - deployments
@@ -30,8 +30,11 @@ rules:
       - daemonsets
       - services
       - configmaps
-      - ingresses
       - persistentvolumeclaims
+    verbs:
+  - apiGroups: ["networking.k8s.io"]
+    resources:
+      - ingresses
     verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
   - apiGroups: [""]
     resources:
