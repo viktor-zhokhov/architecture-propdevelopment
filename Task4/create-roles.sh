@@ -31,7 +31,7 @@ rules:
       - services
       - configmaps
       - persistentvolumeclaims
-    verbs:
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
   - apiGroups: ["networking.k8s.io"]
     resources:
       - ingresses
@@ -59,7 +59,7 @@ kind: ClusterRole
 metadata:
   name: cluster-viewer
 rules:
-  - apiGroups: ["", "apps", "extensions"]
+  - apiGroups: ["", "apps"]
     resources:
       - pods
       - deployments
@@ -68,11 +68,14 @@ rules:
       - daemonsets
       - services
       - configmaps
-      - ingresses
       - persistentvolumeclaims
       - namespaces
       - nodes
       - events
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["networking.k8s.io"]
+    resources:
+      - ingresses
     verbs: ["get", "list", "watch"]
   - apiGroups: [""]
     resources:
